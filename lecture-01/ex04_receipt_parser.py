@@ -10,13 +10,14 @@ for part in parts:
         name = words[0]
         price = float(words[1])
         if len(words) == 3:
+            if not words[2].startswith("x"):
+                raise ValueError("quantity must start with 'x'")
             quantity = int(words[2][1:])
         else:
             quantity = 1
     except (ValueError, IndexError):
         print(f"Invalid input: '{part}'")
     else:
-
         line_total = price * quantity
         total += line_total
 

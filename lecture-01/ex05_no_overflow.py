@@ -18,3 +18,6 @@ print(f"Digit sum of 100!:    {fact_digit_sum}")
 
 print(f"100! = {factorial}")
 
+# --- Comparison with Java (see NoOverflow.java) ---
+# Python: 13 lines, Java: 20 lines (without comments and blank lines)
+# Python ints never overflow; Java needs BigInteger and method calls (.pow, .multiply).

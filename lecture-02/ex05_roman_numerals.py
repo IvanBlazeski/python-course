@@ -27,12 +27,11 @@ def from_roman(text):
     for i, ch in enumerate(text):
         value = VALUES[ch]
         if i + 1 < len(text) and VALUES[text[i + 1]] > value:
-            total -= value        # smaller before bigger: subtract (IV, CM)
+            total -= value        
         else:
             total += value
 
-    # Valid only if converting back gives exactly the same text.
-    # This rejects IIII (-> 4 -> IV) and VX (-> 5 -> V).
+
     if not (1 <= total <= 3999) or to_roman(total) != text:
         return None
     return total
